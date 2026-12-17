@@ -12,6 +12,11 @@ A fast file explorer and disk usage browser for Windows.
 Keys: Ctrl+L path, Ctrl+F search, Backspace up, Alt+Left/Right history, F2 rename, F5 refresh,
 Del recycle, or just type the start of a name.
 
+## Download
+
+Get `skim.exe` from the [latest release](https://github.com/tofulover67/Skim/releases/latest) and run
+it. There is nothing to install.
+
 ## Scanning
 
 A drive is scanned the first time you open it, and you can browse meanwhile. There are two ways:

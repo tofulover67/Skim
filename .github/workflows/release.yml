@@ -1,0 +1,41 @@
+# Pushing a version tag such as v0.1.0 tests Skim, builds it, and publishes it as a release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Update Rust
+        run: rustup update stable && rustup default stable
+      - name: Test
+        timeout-minutes: 15
+        run: cargo test --locked
+      - name: Build
+        run: cargo build --release --locked
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          A fast file explorer and disk usage browser for Windows.
+
+          Download `skim.exe` and run it; there is nothing to install. The full source code is
+          attached below and in this repository.
+
+          - The program is not code-signed, so Windows may show a "Windows protected your PC" warning.
+          - The optional administrator **Fast scan** has not yet been tested on a real drive. The normal
+            scan does not need it.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" target/release/skim.exe --verify-tag --title "Skim $GITHUB_REF_NAME" --notes-file notes.md
